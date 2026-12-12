@@ -7,6 +7,7 @@ import ProtectedRoute from "../../utils/ProtectedRoute";
 import RouteError from "./RouteError";
 
 const SignIn = lazy(() => import("../../pages/SignIn"));
+const DeleteAccount = lazy(() => import("../../pages/DeleteAccount"));
 const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
 const Dashboard = lazy(() => import("../Dashboard/Dashboard"));
 const VerifyOtp = lazy(() => import("../../pages/VeryfiOTP"));
@@ -40,6 +41,11 @@ const router = createBrowserRouter([
       {
         path: "sign-in",
         element: withSuspense(<SignIn />),
+      },
+      {
+        // Public: Google Play "Delete account URL".
+        path: "delete-account",
+        element: withSuspense(<DeleteAccount />),
       },
       {
         path: "forgot-password",
