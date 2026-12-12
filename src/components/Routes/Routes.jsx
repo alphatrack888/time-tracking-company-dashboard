@@ -21,6 +21,7 @@ const Subscription = lazy(() => import("../Dashboard/Subscription"));
 const SubscriptionSuccess = lazy(() => import("../../pages/SubscriptionSuccess"));
 const EmployeeLeaveList = lazy(() => import("../Dashboard/EmployeeLeaveList"));
 const Notifications = lazy(() => import("../Dashboard/Notifications"));
+const AccessRequests = lazy(() => import("../Dashboard/AccessRequests"));
 
 const RouteLoading = () => (
   <div className="flex items-center justify-center h-screen">
@@ -103,6 +104,10 @@ const router = createBrowserRouter([
           {
             path: "notifications",
             element: withSuspense(<Notifications />),
+          },
+          {
+            path: "access-requests",
+            element: withSuspense(<AccessRequests />),
           },
           {
             path: "profile",
