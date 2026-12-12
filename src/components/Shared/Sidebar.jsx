@@ -11,15 +11,24 @@ import { MdLogout } from "react-icons/md";
 import { FaPodcast } from "react-icons/fa6";
 import { SiSpeedtest } from "react-icons/si";
 import { PiBellSimpleRingingBold } from "react-icons/pi";
+import { LuUserPlus } from "react-icons/lu";
 
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
 import logo from "../../assets/Images/logo.png";
-import { Button } from "@mui/material";
+import { Badge, Button } from "@mui/material";
+import { useGetPendingAccessRequestCountQuery } from "../../Redux/api/accessRequestApi";
+
+// Keeps the pending badge current without a page reload.
+const ACCESS_REQUEST_POLL_MS = 60000;
 
 export default function Sidebar() {
   const [selected, setSelected] = useState(null);
   const navigate = useNavigate();
+  const { data: pendingAccessData } = useGetPendingAccessRequestCountQuery(undefined, {
+    pollingInterval: ACCESS_REQUEST_POLL_MS,
+  });
+  const pendingAccessCount = pendingAccessData?.data?.count || 0;
 
   const handleSelect = (path) => {
     setSelected(path);
@@ -61,6 +70,15 @@ export default function Sidebar() {
             to: "/running-project",
             icon: <RiFolderOpenLine fontSize={24} />,
             label: "Running Projects",
+          },
+          {
+            to: "/access-requests",
+            icon: (
+              <Badge badgeContent={pendingAccessCount} color="error" max={99}>
+                <LuUserPlus fontSize={24} />
+              </Badge>
+            ),
+            label: "Access Requests",
           },
           {
             to: "/change-password",
