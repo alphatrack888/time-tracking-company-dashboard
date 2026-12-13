@@ -130,3 +130,7 @@ jobs:
             compose_company up -d --no-build --no-deps --wait --wait-timeout 120 company-dashboard
             compose_company ps company-dashboard
             curl --fail --show-error --silent --max-time 15 http://127.0.0.1:8082/ -o /dev/null
+
+            # Free disk: drop images no container uses, keeping the last 7 days for rollback.
+            # Never fails the deploy.
+            docker image prune -af --filter "until=168h" || true
